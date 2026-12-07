@@ -7,13 +7,14 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { site } from "@/lib/site";
 import { Container } from "@/components/ui/container";
+import { buttonStyles } from "@/components/ui/button";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { href: "/#home", label: "Home" },
+  { href: "/#services", label: "Services" },
   { href: "/#projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
-  { href: "/#stack", label: "Stack" },
   { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;
@@ -84,7 +85,7 @@ export function SiteHeader() {
       <Container className="relative flex h-16 items-center justify-between gap-4">
         <Link
           href="/"
-          className="border-border bg-surface hover:bg-surface-muted inline-flex rounded-full border px-3 py-1.5 font-mono text-sm font-semibold transition-colors"
+          className="text-accent text-xl font-black tracking-tight"
           aria-label={`${site.shortName} home`}
         >
           {site.shortName}
@@ -92,7 +93,7 @@ export function SiteHeader() {
 
         <nav
           aria-label="Main"
-          className="border-border bg-surface/80 absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 rounded-full border p-1 shadow-sm backdrop-blur-md lg:flex"
+          className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-1 lg:flex"
         >
           {links.map((link) => {
             const active = isActive(link.href);
@@ -103,10 +104,10 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3 py-1.5 text-sm transition-colors",
+                  "px-3 py-1.5 text-sm transition-colors",
                   active
-                    ? "bg-accent-subtle text-accent font-medium"
-                    : "text-muted-foreground hover:bg-surface-muted hover:text-foreground",
+                    ? "text-accent font-bold"
+                    : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {link.label}
@@ -118,16 +119,10 @@ export function SiteHeader() {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           <Link
-            href={site.resumePath}
-            aria-current={onResume ? "page" : undefined}
-            className={cn(
-              "hidden rounded-full border px-3 py-1.5 text-sm font-medium transition-colors sm:inline-flex",
-              onResume
-                ? "border-accent text-accent"
-                : "border-border-strong hover:bg-surface-muted",
-            )}
+            href="/#contact"
+            className={buttonStyles({ size: "sm", className: "hidden sm:inline-flex" })}
           >
-            Resume
+            Hire me
           </Link>
           <button
             type="button"

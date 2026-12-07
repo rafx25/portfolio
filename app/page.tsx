@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/hero";
+import { Services } from "@/components/sections/services";
 import { Projects } from "@/components/sections/projects";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
@@ -12,8 +13,9 @@ export default function HomePage() {
     <>
       <PersonJsonLd />
       <Hero />
-      <Projects />
+      <Services />
       <About />
+      <Projects />
       <Experience />
       <Skills />
       <SourceCode />
