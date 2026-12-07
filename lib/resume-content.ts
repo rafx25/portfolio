@@ -20,7 +20,7 @@ export function asciiDashes(value: string) {
 }
 
 // Spells out each acronym once: an ATS may search for either form.
-export const resumeSummary = `Full Stack Developer with 6+ years building web applications in PHP, JavaScript and MySQL, from database design and REST APIs to production support. Main developer of the Human Resource Information System (HRIS) used by about 500 employees at the Department of Labor and Employment (DOLE) Region IV-A, and builder of the regional office's permit, certificate, biometric and reporting systems. Experienced in role-based access control (RBAC), single sign-on (SSO), approval workflows and audit logging. Currently building applications in Laravel and React.`;
+export const resumeSummary = `Full Stack Developer with 6+ years building web applications in PHP, JavaScript and MySQL, from database design and REST APIs to production support. Main developer of the Human Resource Information System (HRIS) used by about 500 employees at the Department of Labor and Employment (DOLE) Region IV-A, and builder of the regional office's permit, certificate, biometric and reporting systems. Experienced in role-based access control (RBAC), single sign-on (SSO), approval workflows and audit logging. Currently building applications in Laravel and React, and a React Native (Expo) mobile app for the HRIS.`;
 
 /** Hyphen rather than an em dash: dash variants trip some date parsers. */
 export const resumeDateRange = formatDateRange;

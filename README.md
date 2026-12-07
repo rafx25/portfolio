@@ -32,8 +32,8 @@ the generated resume PDF. All content is typed data compiled at build time.
 - Open Graph image generated at build time from the site config
 - `sitemap.xml`, `robots.txt`, canonical URLs and per-page metadata
 - Security headers set in `next.config.ts`
-- Accessible by construction: semantic landmarks, visible focus, skip link,
-  labeled controls, `prefers-reduced-motion` respected
+- Semantic landmarks, visible focus, a skip link, labeled controls, and
+  `prefers-reduced-motion` respected
 
 ## Architecture
 
@@ -42,7 +42,6 @@ app/                    Routes. Server components unless marked "use client".
   page.tsx              Home, composes the sections
   about/                Long-form about page
   projects/             Index, and [slug] case studies (generateStaticParams)
-  colophon/             Build decisions for this site
   resume/               Printable resume page
   resume.pdf/           The resume as a generated PDF
   api/contact/          Contact form endpoint
@@ -60,7 +59,7 @@ components/
 data/                   All content. Typed, no CMS.
   types.ts              The content model
   projects.ts           Projects and case studies
-  experience.ts skills.ts engineering.ts repos.ts
+  experience.ts skills.ts repos.ts stats.ts
 
 lib/
   site.ts               Personal details, single source of truth
@@ -74,16 +73,14 @@ lib/
 tests/                  Vitest: validation, rate limiting, form, content model
 ```
 
-Three decisions worth stating up front, with the reasoning in
-[`/colophon`](app/colophon/page.tsx):
+A few choices:
 
-1. **No database.** Content is typed files; the contact form sends an email and
-   stores nothing. A database added only to look "full stack" is a liability,
-   not a feature. The projects demonstrate that skill.
-2. **No component library.** The site needs four primitives. Writing them is a
-   better trade than installing a library and its peer dependencies.
-3. **No animation library.** The one effect is a CSS scroll-driven fade, behind
-   `@supports` and disabled under `prefers-reduced-motion`.
+1. **No database.** Content lives in typed files. The contact form sends an
+   email and stores nothing.
+2. **No component library.** The site only needs a few primitives, so they are
+   written here instead of pulling in a library.
+3. **No animation library.** The only effect is a CSS scroll-driven fade, behind
+   `@supports` and turned off under `prefers-reduced-motion`.
 
 ## Local setup
 
@@ -108,8 +105,8 @@ Documented in full in `.env.example`.
 | `CONTACT_FROM_EMAIL`   | No       | Verified sender on your Resend domain.                  |
 | `CONTACT_TO_EMAIL`     | No       | Where messages are delivered.                           |
 
-Without the Resend variables the form still renders and validates; the API
-returns a clear "not configured" response and the UI points at the email link.
+Without the Resend variables the form still renders and validates. The API
+returns a "not configured" response and the page points to the email link instead.
 
 ## Scripts
 
@@ -127,15 +124,15 @@ returns a clear "not configured" response and the UI points at the email link.
 
 ## Testing
 
-Vitest with Testing Library and jsdom. The suite covers the parts where a bug
-would actually cost something:
+Vitest with Testing Library and jsdom. The tests cover:
 
 - the contact schema, including trimming, length caps and the honeypot
 - the rate limiter's window, per-key isolation and expiry
 - the contact form: validation errors, `aria-invalid` wiring, submission, and
   server error handling
-- the content model: unique slugs, featured projects having case studies, every
-  challenge stating a trade-off, no percentage claims in the skills data
+- the content model: unique slugs, a case study for every featured project,
+  short case studies, no percentages in the skills data
+- the resume text shared by the page and the PDF
 
 ```bash
 npm run test
@@ -153,7 +150,7 @@ and deploy. Every later push to `main` redeploys automatically.
   `Referrer-Policy`, `Permissions-Policy`, HSTS) set in `next.config.ts`
 - Contact input validated server-side; the client-side check is for feedback only
 - Per-IP rate limiting on the contact endpoint, with `Retry-After` on rejection
-- Honeypot spam screening that answers successfully, so bots learn nothing
+- A honeypot field. Bots that fill it get a normal success response
 - The sender's address goes in `replyTo`, never in `from`; header values are
   stripped of newlines to prevent header injection
 - HTML email content is escaped
@@ -169,8 +166,6 @@ and deploy. Every later push to `main` redeploys automatically.
 AI tools (Claude Code, OpenAI Codex, ChatGPT) were used while building this
 site, for boilerplate, drafts, refactoring suggestions and documentation.
 
-The architecture, the technology choices, the trade-offs recorded in
-`/colophon`, the review of every line, the tests and the final validation are
-the developer's own work and responsibility. Generated code was treated as
-untrusted until it was read, understood and tested. That is the same standard
-described in the AI-assisted engineering section of the site itself.
+I made the design and technology decisions, reviewed the generated code, and
+wrote and ran the tests. Nothing generated was merged without being read and
+tested first.

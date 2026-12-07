@@ -17,7 +17,8 @@ export function About() {
           Since 2023 I&rsquo;ve been at DOLE Region IV-A, building and maintaining the
           office&rsquo;s internal systems: the HRIS, permit and certificate
           applications, biometrics for TUPAD, and reporting for the provinces. I work
-          mostly in PHP and MySQL (Slim, plain PHP), and lately Laravel with React.
+          mostly in PHP and MySQL (Slim, plain PHP), and lately Laravel with React and
+          React Native.
         </p>
       </div>
 

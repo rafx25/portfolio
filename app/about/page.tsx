@@ -51,11 +51,12 @@ export default function AboutPage() {
             office&rsquo;s internal systems: PRAMS (our HRIS), permit and certificate
             applications, TUPAD biometrics, and reporting for the provinces. Most of it
             is PHP and MySQL on Slim or plain PHP. The newer systems are Laravel with
-            React.
+            React, and I&rsquo;m building a React Native app so employees can file and
+            approve leave from their phones.
           </p>
           <p>
-            Right now I&rsquo;m getting better at TypeScript and modern JavaScript
-            tooling. This site is one of the ways I&rsquo;m practicing that.
+            I&rsquo;m still learning TypeScript and React Native. I wrote this site
+            partly to practice them.
           </p>
           <p>I&rsquo;m open to full stack and backend roles.</p>
         </div>

@@ -31,7 +31,16 @@ export const skills: SkillGroup[] = [
       { name: "HTML & CSS", level: "Production experience" },
       { name: "Service workers / IndexedDB", level: "Production experience" },
       { name: "Tailwind CSS", level: "Working knowledge" },
+      { name: "TanStack Query", level: "Working knowledge" },
       { name: "Next.js", level: "Currently learning" },
+    ],
+  },
+  {
+    category: "Mobile & desktop",
+    items: [
+      { name: "Electron", level: "Working knowledge" },
+      { name: "React Native", level: "Currently learning" },
+      { name: "Expo", level: "Currently learning" },
     ],
   },
   {
@@ -50,6 +59,8 @@ export const skills: SkillGroup[] = [
       { name: "Approval workflows", level: "Production experience" },
       { name: "Role-based access control", level: "Production experience" },
       { name: "Single sign-on", level: "Production experience" },
+      { name: "Two-factor authentication (TOTP)", level: "Production experience" },
+      { name: "Biometric devices (ZKTeco, DigitalPersona)", level: "Production experience" },
       { name: "Audit logging", level: "Production experience" },
       { name: "Excel import / export", level: "Production experience" },
       { name: "SSE / polling notifications", level: "Production experience" },
@@ -63,6 +74,7 @@ export const skills: SkillGroup[] = [
       { name: "cPanel / Hostinger", level: "Production experience" },
       { name: "Vercel", level: "Working knowledge" },
       { name: "GitHub Actions", level: "Working knowledge" },
+      { name: "PHPStan", level: "Working knowledge" },
       { name: "ZAP / Kali Linux (web app testing)", level: "Working knowledge" },
       { name: "Claude Code / Codex", level: "Working knowledge" },
       { name: "Vitest / PHPUnit / Pest", level: "Currently learning" },

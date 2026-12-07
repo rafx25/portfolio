@@ -15,10 +15,21 @@ export const site = {
   headline,
   tagline: `${role}. ${headline}`,
   intro:
-    "I build and maintain the internal systems at DOLE Region IV-A: the HRIS used by about 500 employees, permit and certificate applications, TUPAD biometrics, and reporting for the provinces. Mostly PHP and MySQL, and lately Laravel with React.",
+    "I build and maintain the internal systems at DOLE Region IV-A: the HRIS used by about 500 employees, permit and certificate applications, TUPAD biometrics, and reporting for the provinces. Mostly PHP and MySQL. Newer work is in Laravel with React, plus a React Native app for the HRIS.",
 
   // One list each, shared by the hero, the OG card, JSON-LD and meta keywords.
-  stack: ["PHP", "Slim", "Laravel", "Inertia", "React", "MySQL", "JavaScript", "C#"],
+  stack: [
+    "PHP",
+    "Slim",
+    "Laravel",
+    "Inertia",
+    "React",
+    "TypeScript",
+    "React Native",
+    "MySQL",
+    "JavaScript",
+    "C#",
+  ],
   focus: [
     "REST API design",
     "Role-Based Access Control",

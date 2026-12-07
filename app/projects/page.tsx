@@ -7,7 +7,7 @@ import { ProjectCard } from "@/components/projects/project-card";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Internal business systems built and maintained in production: HRIS and approval workflows, a biometric integration, and records digitization.",
+    "Systems I built at DOLE Region IV-A: the HRIS and its mobile app, permit and certificate applications, TUPAD biometrics and reporting. Plus a side project for a local church.",
   alternates: { canonical: "/projects" },
 };
 

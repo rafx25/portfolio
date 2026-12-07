@@ -388,6 +388,90 @@ export const projects: Project[] = [
       ],
     },
   },
+  {
+    slug: "prams-mobile",
+    name: "PRAMS Mobile",
+    tagline:
+      "Android and iOS app for PRAMS. Employees check leave credits, file leave with an attachment and track their requests, and approvers act on leave from their phone.",
+    type: "Mobile app",
+    role: "Developer",
+    period: "2026 - Present",
+    organization: "DOLE Regional Office No. IV-A (CALABARZON)",
+    status: "In development",
+    technologies: [
+      "React Native",
+      "Expo",
+      "JavaScript",
+      "React Navigation",
+      "Expo SecureStore",
+      "Expo LocalAuthentication",
+      "PRAMS API",
+    ],
+    metrics: ["Android + iOS", "fingerprint / Face ID sign-in", "2FA", "uses PRAMS API"],
+    featured: true,
+    confidential: true,
+    screenshots: [],
+    caseStudy: {
+      overview:
+        "Most employees only open PRAMS to check their leave balance or file a leave, and approvers only open it to approve. The mobile app covers those tasks. It talks to the same API as the web version, so there is no second backend to maintain.",
+      problem: [
+        "PRAMS was built for desktop. Filing a leave or approving one on a phone meant zooming around the web page.",
+        "Approvers in the field had to wait until they were at a computer, so requests sat in the queue.",
+        "Typing a password and a two-factor code every time is too slow for a quick check on a phone.",
+      ],
+      built: [
+        "Sign-in with the PRAMS account, including the two-factor code step and backup codes",
+        "Fingerprint, Face ID or phone-lock sign-in after the first login, with the credentials kept in the phone's secure storage",
+        "Leave credits as of today, with pull to refresh",
+        "Filing a leave: leave type and details, date range with the day count from the server, and a file attachment",
+        "My leave requests with status, and a For My Action list where approvers approve or disapprove with remarks",
+      ],
+      architecture: {
+        summary:
+          "An Expo app with no backend of its own. It calls the existing PRAMS endpoints, so the same validation, approval routes and leave rules apply on web and mobile.",
+        layers: [
+          {
+            label: "React Native app",
+            detail: "Expo, React Navigation stack, one screen per task",
+          },
+          {
+            label: "Phone storage",
+            detail: "SecureStore for the saved login, LocalAuthentication for the unlock",
+          },
+          {
+            label: "PRAMS API",
+            detail: "Session, CSRF token and a device key on every call",
+          },
+          {
+            label: "MySQL",
+            detail: "Same leave, credit and approval tables as the web app",
+          },
+        ],
+      },
+      decisions: [
+        {
+          title: "Reusing the web API",
+          detail:
+            "I didn't write a separate mobile API. The app sends the same requests the web pages send, so a rule changed on the server applies to both right away. The cost is that some responses are shaped for the web pages, and the app has to work around that.",
+        },
+        {
+          title: "Biometric sign-in that still checks the server",
+          detail:
+            "The fingerprint or face check only unlocks the login saved on the phone. The app still signs in to PRAMS with it, so a changed password or a deactivated account stops working on the phone too. When a saved login is rejected, the app deletes it and asks for the password again.",
+        },
+        {
+          title: "Trusted phone and device key",
+          detail:
+            "If the user ticks remember on the two-factor step, the server marks that phone as trusted and later sign-ins skip the code. Every request also carries a device key from the login, so a copied session cookie alone is not enough.",
+        },
+      ],
+      outcomes: [
+        "Employees can check credits and file leave from their phone.",
+        "Approvers can act on leave requests away from their desk.",
+        "Still in development and testing. Not yet released to employees.",
+      ],
+    },
+  },
 
   {
     slug: "tsios",

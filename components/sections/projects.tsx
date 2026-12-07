@@ -11,7 +11,7 @@ export function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Selected work"
-      description="Internal systems I built at DOLE Region IV-A. The code is government property, so each project has a short write-up and screenshots instead."
+      description="Most of these are internal systems at DOLE Region IV-A. I can't share the code, so each one has a write-up and screenshots instead."
     >
       <div className="grid gap-5 lg:grid-cols-2">
         {featuredProjects.map((project) => (
