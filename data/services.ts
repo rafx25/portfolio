@@ -17,7 +17,7 @@ export const services: Service[] = [
   {
     title: "Web applications",
     description:
-      "Internal systems people use every day: forms, dashboards, reports, Excel import and printed government forms.",
+      "Internal office systems with forms, dashboards, reports, Excel import and printable government forms.",
     technologies: "React · TypeScript · Inertia · Tailwind CSS",
     icon: "browser",
   },

@@ -11,7 +11,7 @@ export function Services() {
       id="services"
       eyebrow="Services"
       title="What I do"
-      description="From the database up to the screen people use."
+      description="Mostly backend work, but I build the screens too."
     >
       <ul className="grid gap-6 md:grid-cols-3">
         {services.map((service) => {
