@@ -7,38 +7,42 @@
    Colors are OKLCH so light/dark pairs keep the same perceived lightness step.
    Every token is defined here once; components never hard-code a hex value.
 --------------------------------------------------------------------------- */
-/* Sampled from the portrait, a night shot: near-black neutrals with a faint
-   blue cast from the sky, and one icy cyan accent taken from the string lights
-   behind. Dark is the default theme because the photo is. Every text pair
-   below clears WCAG AA (accent on background: 10.7:1 dark, 5.1:1 light). */
+/* Teal Folio: near-black with a faint teal cast and one teal accent, which
+   matches the string lights behind the portrait. Dark is the default theme.
+   Text pairs clear WCAG AA (accent on background: ~10:1 dark, ~5.4:1 light). */
 :root {
-  --background: oklch(0.985 0.003 240);
+  --background: oklch(0.985 0.004 190);
   --surface: oklch(1 0 0);
-  --surface-muted: oklch(0.965 0.006 240);
-  --foreground: oklch(0.2 0.02 250);
-  --muted-foreground: oklch(0.5 0.02 245);
-  --border: oklch(0.91 0.008 240);
-  --border-strong: oklch(0.84 0.012 240);
-  --accent: oklch(0.52 0.12 232);
-  --accent-foreground: oklch(0.99 0.004 240);
-  --accent-subtle: oklch(0.95 0.025 230);
-  --ring: oklch(0.52 0.12 232);
+  --surface-muted: oklch(0.96 0.008 190);
+  --foreground: oklch(0.2 0.02 220);
+  --muted-foreground: oklch(0.48 0.02 215);
+  --border: oklch(0.91 0.01 200);
+  --border-strong: oklch(0.83 0.015 200);
+  --accent: oklch(0.51 0.09 186);
+  --accent-foreground: oklch(0.99 0.004 190);
+  --accent-subtle: oklch(0.95 0.03 185);
+  --ring: oklch(0.51 0.09 186);
   --danger: oklch(0.577 0.245 27);
+  /* Illustration only: the developer in the hero and about scenes. */
+  --skin: oklch(0.74 0.07 60);
+  --hair: oklch(0.24 0.01 250);
 }
 
 .dark {
-  --background: oklch(0.16 0.014 250);
-  --surface: oklch(0.195 0.015 248);
-  --surface-muted: oklch(0.23 0.016 246);
-  --foreground: oklch(0.95 0.006 240);
-  --muted-foreground: oklch(0.7 0.018 245);
-  --border: oklch(0.27 0.016 245);
-  --border-strong: oklch(0.36 0.02 245);
-  --accent: oklch(0.8 0.12 225);
-  --accent-foreground: oklch(0.18 0.03 240);
-  --accent-subtle: oklch(0.27 0.05 230);
-  --ring: oklch(0.8 0.12 225);
+  --background: oklch(0.18 0.01 230);
+  --surface: oklch(0.22 0.015 230);
+  --surface-muted: oklch(0.255 0.017 225);
+  --foreground: oklch(0.95 0.005 200);
+  --muted-foreground: oklch(0.75 0.012 215);
+  --border: oklch(0.29 0.02 230);
+  --border-strong: oklch(0.37 0.022 230);
+  --accent: oklch(0.79 0.14 178);
+  --accent-foreground: oklch(0.16 0.015 220);
+  --accent-subtle: oklch(0.3 0.06 185);
+  --ring: oklch(0.79 0.14 178);
   --danger: oklch(0.7 0.17 25);
+  --skin: oklch(0.74 0.07 60);
+  --hair: oklch(0.2 0.01 250);
 }
 
 @theme inline {
@@ -54,8 +58,10 @@
   --color-accent-subtle: var(--accent-subtle);
   --color-ring: var(--ring);
   --color-danger: var(--danger);
+  --color-skin: var(--skin);
+  --color-hair: var(--hair);
 
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -198,5 +204,90 @@
   .resume-page li {
     orphans: 2;
     widows: 2;
+  }
+}
+
+/* The developer illustrations: typing arms, code appearing on the monitor,
+   a nodding head and steam off the mug. The reduced-motion rule above stops
+   all of it after one frame. */
+.dev-part {
+  transform-box: fill-box;
+}
+.dev-tap {
+  transform-origin: left center;
+  animation: dev-tap 0.3s ease-in-out infinite alternate;
+}
+.dev-tap-late {
+  animation-delay: 0.15s;
+}
+.dev-head {
+  transform-origin: bottom center;
+  animation: dev-nod 3s ease-in-out infinite;
+}
+.dev-line {
+  transform-origin: left;
+  animation: dev-line 3.2s steps(8) infinite;
+}
+.dev-steam {
+  animation: dev-steam 2.4s ease-out infinite;
+}
+.dev-float {
+  animation: dev-float 5s ease-in-out infinite;
+}
+.dev-spin {
+  animation: dev-spin 40s linear infinite;
+}
+.dev-pulse {
+  animation: dev-pulse 2s ease-out infinite;
+}
+
+@keyframes dev-tap {
+  to {
+    transform: rotate(-12deg);
+  }
+}
+@keyframes dev-nod {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes dev-line {
+  0% {
+    transform: scaleX(0);
+  }
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes dev-steam {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+@keyframes dev-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+@keyframes dev-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes dev-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--accent) 60%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 12px color-mix(in oklch, var(--accent) 0%, transparent);
   }
 }

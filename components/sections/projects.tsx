@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { featuredProjects, additionalProjects } from "@/data/projects";
 import { Section } from "@/components/ui/section";
-import { ProjectCard } from "@/components/projects/project-card";
+import { ProjectFilter } from "@/components/projects/project-filter";
 import { Badge } from "@/components/ui/badge";
 
 export function Projects() {
@@ -13,11 +13,7 @@ export function Projects() {
       title="Selected work"
       description="Most of these are internal systems at DOLE Region IV-A. I can't share the code, so each one has a write-up and screenshots instead."
     >
-      <div className="grid gap-5 lg:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
-        ))}
-      </div>
+      <ProjectFilter projects={featuredProjects} />
 
       {additionalProjects.length > 0 ? (
         <div className="reveal mt-20">
@@ -31,7 +27,7 @@ export function Projects() {
               return (
                 <li
                   key={project.slug}
-                  className="border-border bg-surface flex flex-col overflow-hidden rounded-lg border"
+                  className="border-border bg-surface flex flex-col overflow-hidden rounded-xl border"
                 >
                   {shot ? (
                     <div className="bg-surface-muted border-border border-b">

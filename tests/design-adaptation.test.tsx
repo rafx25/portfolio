@@ -1,11 +1,12 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { SiteHeader } from "@/components/layout/site-header";
 import { ProjectCard } from "@/components/projects/project-card";
+import { ProjectFilter } from "@/components/projects/project-filter";
 import { Hero } from "@/components/sections/hero";
-import { featuredProjects } from "@/data/projects";
+import { featuredProjects, projectCategory } from "@/data/projects";
 import { site } from "@/lib/site";
 
 vi.mock("next/navigation", () => ({
@@ -54,58 +55,66 @@ vi.mock("next/image", () => ({
   },
 }));
 
-describe("portfolio design adaptation", () => {
-  it("sets the portrait beside the primary message on wide screens", () => {
+describe("teal folio design", () => {
+  it("puts the round portrait beside the intro, with hire and CV actions", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1, name: site.name });
-    const section = heading.closest("section");
     const portrait = screen.getByAltText(`${site.name}, ${site.role}`);
 
-    expect(section).toHaveClass("min-h-[calc(100svh-4rem)]");
-    expect(portrait).toHaveAttribute("src", site.avatarPath);
-    expect(portrait.parentElement).toHaveClass("aspect-[4/5]", "lg:order-last");
-    // A bare "#projects" skips the router and breaks the next Home click.
-    expect(screen.getByRole("link", { name: "Scroll" })).toHaveAttribute(
+    expect(heading.closest("section")).toHaveClass("min-h-[calc(100svh-4rem)]");
+    expect(portrait).toHaveAttribute("src", "/portrait.jpg");
+    expect(portrait.parentElement).toHaveClass("rounded-full");
+    expect(screen.getByRole("link", { name: "Hire me" })).toHaveAttribute(
       "href",
-      "/#projects",
+      "/#contact",
+    );
+    expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute(
+      "href",
+      "/resume.pdf",
     );
   });
 
-  it("uses a pill navigation shell that echoes the reference without changing copy", () => {
+  it("shows the accent wordmark and a hire button in the header", () => {
     render(<SiteHeader />);
 
-    expect(screen.getByRole("navigation", { name: "Main" })).toHaveClass(
-      "rounded-full",
-      "border",
-      "bg-surface/80",
-    );
-    expect(screen.getByLabelText(`${site.shortName} home`)).toHaveClass(
-      "rounded-full",
-      "border",
+    expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
+    expect(screen.getByLabelText(`${site.shortName} home`)).toHaveClass("text-accent");
+    expect(screen.getByRole("link", { name: "Hire me" })).toHaveAttribute(
+      "href",
+      "/#contact",
     );
   });
 
   it("keeps project cards screenshot-forward and case-study oriented", () => {
     const project = featuredProjects.find((p) => p.screenshots.length > 0);
-
-    expect(project).toBeDefined();
-    if (!project) throw new Error("Expected at least one featured project");
-
-    const screenshotData = project.screenshots[0];
-
-    expect(screenshotData).toBeDefined();
-    if (!screenshotData) throw new Error("Expected featured project screenshot");
+    if (!project) throw new Error("Expected a featured project with a screenshot");
+    const shot = project.screenshots[0];
+    if (!shot) throw new Error("Expected a screenshot");
 
     render(<ProjectCard project={project} />);
 
     const card = screen
       .getByRole("heading", { level: 3, name: project.name })
       .closest("article");
-    const screenshot = screen.getByAltText(screenshotData.alt);
 
-    expect(card).toHaveClass("rounded-lg", "shadow-sm");
-    expect(screenshot).toHaveClass("h-56", "sm:h-64");
+    expect(card).toHaveClass("rounded-xl", "shadow-sm");
+    expect(screen.getByAltText(shot.alt)).toHaveClass("h-56", "sm:h-64");
     expect(screen.getByText("Read more")).toHaveClass("rounded-full");
+  });
+
+  it("filters the featured projects by category", async () => {
+    render(<ProjectFilter projects={featuredProjects} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Mobile" }));
+
+    expect(screen.getByRole("button", { name: "Mobile" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(screen.getAllByRole("article")).toHaveLength(
+      featuredProjects.filter((p) => projectCategory(p) === "Mobile").length,
+    );
+    expect(screen.getByRole("heading", { name: "PRAMS Mobile" })).toBeInTheDocument();
   });
 });

@@ -1017,6 +1017,14 @@ export const caseStudyProjects = projects.filter(
     p.caseStudy !== undefined,
 );
 
+export const projectCategories = ["Government systems", "Mobile", "Side projects"] as const;
+export type ProjectCategory = (typeof projectCategories)[number];
+
+export function projectCategory(project: Project): ProjectCategory {
+  if (project.type.includes("Mobile")) return "Mobile";
+  return project.organization.startsWith("DOLE") ? "Government systems" : "Side projects";
+}
+
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }

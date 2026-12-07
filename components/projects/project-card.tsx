@@ -4,6 +4,7 @@ import { ArrowUpRight, Lock } from "lucide-react";
 
 import type { Project } from "@/data/types";
 import { Badge } from "@/components/ui/badge";
+import { PhoneScene } from "@/components/ui/illustrations";
 
 export function ProjectCard({ project }: { project: Project }) {
   const hasCaseStudy = project.caseStudy !== undefined;
@@ -13,7 +14,7 @@ export function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="border-border bg-surface hover:border-border-strong group shadow-accent/5 hover:shadow-accent/10 relative flex flex-col overflow-hidden rounded-lg border shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md"
+      className="border-border bg-surface hover:border-border-strong group shadow-accent/5 hover:shadow-accent/10 relative flex flex-col overflow-hidden rounded-xl border shadow-sm transition-[border-color,box-shadow,transform] hover:-translate-y-0.5 hover:shadow-md"
     >
       {cover ? (
         <div className="bg-surface-muted border-border border-b">
@@ -25,6 +26,10 @@ export function ProjectCard({ project }: { project: Project }) {
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="h-56 w-full object-cover object-top sm:h-64"
           />
+        </div>
+      ) : project.type.includes("Mobile") ? (
+        <div className="bg-surface-muted border-border grid h-56 place-items-center border-b sm:h-64">
+          <PhoneScene />
         </div>
       ) : null}
 
